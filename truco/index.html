@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Truco: Noche en la pulpería · Hollowfire Studio</title>
 <meta name="description" content="Truco argentino en pixel art: jugale a gauchos, payadores, brujas y a Mandinga. Truco, envido y flor, rivales con personalidad y una noche entera en la pulpería.">
-<meta name="theme-color" content="#120c09">
+<meta name="theme-color" content="#0c0806">
 <link rel="canonical" href="https://hollowfiregames.github.io/truco/">
-<link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="alternate" hreflang="es" href="https://hollowfiregames.github.io/truco/">
+<link rel="alternate" hreflang="en" href="https://hollowfiregames.github.io/en/truco/">
+<link rel="alternate" hreflang="x-default" href="https://hollowfiregames.github.io/truco/">
+<link rel="icon" href="/assets/favicon.png?v=2" type="image/png">
+<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hollowfire Studio">
 <meta property="og:locale" content="es_AR">
@@ -27,33 +31,40 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../">
+  <div class="wrap bar">
+    <a class="brand" href="/">
       <span class="brand-flame" aria-hidden="true"></span>
       <span class="brand-name">Hollowfire Studio</span>
     </a>
     <nav class="site-nav" aria-label="Principal">
-      <a href="../#juegos">Juegos</a>
-      <a href="../#estudio">Estudio</a>
+      <details class="menu">
+        <summary>Juegos</summary>
+        <ul class="menu-panel">
+          <li><a href="/truco/" aria-current="page"><img src="/assets/truco/icono.png" alt="" width="44" height="44"><span><strong>Truco: Noche en la pulpería</strong><small>Cartas · Android · Próximamente</small></span></a></li>
+          <li><span class="soon"><img src="/assets/pactos/icono.png" alt="" width="44" height="44"><span><strong>Pactos</strong><small>Cartas · PC · En desarrollo</small></span></span></li>
+        </ul>
+      </details>
+      <a href="/#estudio">Estudio</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <a class="lang" href="/en/truco/" hreflang="en" lang="en" aria-label="English">EN</a>
   </div>
 </header>
 
 <main id="contenido" class="game-page">
   <div class="game-hero">
     <div class="wrap">
-      <h1><img class="logo pixel" src="../assets/truco/logo.png" alt="Truco: Noche en la pulpería" width="884" height="244"></h1>
+      <h1><img class="logo pixel" src="/assets/truco/logo.png" alt="Truco: Noche en la pulpería" width="884" height="244"></h1>
       <p class="lead">Una noche de campo. Un farol que titila. Una mesa de madera y un mazo de 40 cartas. Sentate en la pulpería y jugale al truco a los personajes de la pampa.</p>
-      <div class="actions">
-        <span class="badge">Próximamente en Google Play</span>
+      <div class="meta-row">
+        <span class="status">Próximamente en Google Play</span>
+        <ul class="facts-inline" aria-label="En pocas palabras">
+          <li>Android</li>
+          <li>Castellano e inglés</li>
+          <li>Sin anuncios</li>
+          <li>Sin conexión</li>
+        </ul>
       </div>
-      <ul class="facts-inline" aria-label="En pocas palabras">
-        <li>Android</li>
-        <li>Castellano e inglés</li>
-        <li>Sin anuncios</li>
-        <li>Sin conexión</li>
-      </ul>
     </div>
   </div>
 
@@ -62,15 +73,13 @@
     <p>Pixel art lleno de detalles, malambos, milongas y chacareras de guitarra criolla, y toda la mística de la pulpería.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="juego-titulo">
+  <section class="wrap" id="juego" aria-labelledby="juego-titulo">
     <div class="section-head">
-      <span class="eyebrow">El juego</span>
       <h2 id="juego-titulo">Una noche entera en la pulpería</h2>
     </div>
-
     <div class="features">
       <figure class="feature">
-        <img class="shot" src="../assets/truco/mesa.webp" alt="Partida contra el Gaucho en la pulpería: el rival dice «No quiero» mientras elegís qué carta tirar." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/mesa.webp" alt="Partida contra el Gaucho en la pulpería: el rival dice «No quiero» mientras elegís qué carta tirar." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>Truco argentino de verdad</h3>
           <p>Truco, retruco y vale cuatro. Envido, real envido y falta envido. Flor, si la querés. Partidas a 15 o a 30.</p>
@@ -78,7 +87,7 @@
       </figure>
 
       <figure class="feature">
-        <img class="shot" src="../assets/truco/rivales.webp" alt="Cuatro rivales a la mesa: el Gaucho, Doña Rosa, el Payador con su guitarra y el Comisario." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/rivales.webp" alt="Cuatro rivales a la mesa: el Gaucho, Doña Rosa, el Payador con su guitarra y el Comisario." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>Rivales con personalidad</h3>
           <p>El Gaucho, el Pulpero, Doña Rosa, el Payador (que te canta en verso), el Resero, el Comisario… y otros que solo aparecen ciertas noches. Cada uno habla a su manera, tiene su voz y miente distinto.</p>
@@ -87,7 +96,7 @@
       </figure>
 
       <figure class="feature">
-        <img class="shot" src="../assets/truco/yapa.webp" alt="El mapa de la yapa: un camino por la campaña de las ocho de la noche a la medianoche, con rivales, pulperías y sorpresas." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/yapa.webp" alt="El mapa de la yapa: un camino por la campaña de las ocho de la noche a la medianoche, con rivales, pulperías y sorpresas." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>La yapa: tu camino por la noche</h3>
           <p>Elegí por dónde ir en un mapa viejo de la campaña: rivales, pulperías, fogones y sorpresas en el camino. Una carrera cuadrera, la luz mala, la taba, la curandera.</p>
@@ -95,7 +104,7 @@
       </figure>
 
       <figure class="feature">
-        <img class="shot" src="../assets/truco/cabalas.webp" alt="Las cábalas de la partida: el Ojo de vidrio te dice si cada seña del rival es verdad o mentira." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/cabalas.webp" alt="Las cábalas de la partida: el Ojo de vidrio te dice si cada seña del rival es verdad o mentira." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>Cábalas que cambian las reglas</h3>
           <p>En las pulperías del camino conseguís cábalas: amuletos que tuercen la partida a tu favor y que se combinan entre sí.</p>
@@ -103,7 +112,7 @@
       </figure>
 
       <figure class="feature">
-        <img class="shot" src="../assets/truco/medianoche.webp" alt="A medianoche, tres siluetas oscuras de ojos rojos esperan en la mesa de la pulpería." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/medianoche.webp" alt="A medianoche, tres siluetas oscuras de ojos rojos esperan en la mesa de la pulpería." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>A medianoche, un jefe distinto</h3>
           <p>Si llegás hasta el final de la noche, te espera alguien que no es de este mundo. Y no siempre es el mismo.</p>
@@ -111,7 +120,7 @@
       </figure>
 
       <figure class="feature">
-        <img class="shot" src="../assets/truco/mercachifle.webp" alt="El mercachifle ofrece naipes clásicos, antiguos y de lujo a cambio de reales." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/mercachifle.webp" alt="El mercachifle ofrece naipes clásicos, antiguos y de lujo a cambio de reales." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>El mercachifle</h3>
           <p>Con los reales que ganás jugando, comprale dorsos, mesas y naipes antiguos o de lujo.</p>
@@ -119,7 +128,7 @@
       </figure>
 
       <figure class="feature">
-        <img class="shot" src="../assets/truco/escuela.webp" alt="Doña Rosa explica las cartas bravas: el ancho de espadas, el ancho de bastos, el siete de espadas y el siete de oros." width="1280" height="720" loading="lazy" decoding="async">
+        <img class="shot" src="/assets/truco/escuela.webp" alt="Doña Rosa explica las cartas bravas: el ancho de espadas, el ancho de bastos, el siete de espadas y el siete de oros." width="1280" height="720" loading="lazy" decoding="async">
         <figcaption>
           <h3>Escuela de truco</h3>
           <p>¿No sabés jugar? Doña Rosa te enseña jugando, mano a mano, con paciencia de abuela.</p>
@@ -130,7 +139,6 @@
 
   <section class="wrap" aria-labelledby="ficha-titulo">
     <div class="section-head">
-      <span class="eyebrow">Ficha</span>
       <h2 id="ficha-titulo">Lo que tenés que saber</h2>
     </div>
     <dl class="card fact-sheet">
@@ -139,15 +147,18 @@
       <div><dt>Idiomas</dt><dd>Castellano e inglés</dd></div>
       <div><dt>Precio</dt><dd>Gratis para probar: la escuela, tres rivales y el comienzo de la noche y de la yapa. Con un solo pago desbloqueás el juego completo, para siempre.</dd></div>
       <div><dt>Sin vueltas</dt><dd>Sin anuncios, sin suscripciones y sin internet para jugar.</dd></div>
-      <div><dt>Privacidad</dt><dd>El juego no vende ni comparte tus datos. <a href="privacidad.html">Política de privacidad</a> · <a href="privacy.html" hreflang="en" lang="en">Privacy policy</a></dd></div>
+      <div><dt>Privacidad</dt><dd>El juego no vende ni comparte tus datos. <a href="/truco/privacidad.html">Política de privacidad</a> · <a href="/truco/privacy.html" hreflang="en" lang="en">Privacy policy</a></dd></div>
       <div><dt>Estudio</dt><dd>Hollowfire Studio, Argentina</dd></div>
     </dl>
   </section>
 
   <section class="wrap" id="contacto" aria-labelledby="contacto-titulo">
     <div class="card contact">
-      <p><strong id="contacto-titulo">¿Encontraste un problema o tenés una idea?</strong> Escribinos y te respondemos.</p>
-      <a class="button" href="mailto:hollowfire.games@gmail.com">hollowfire.games@gmail.com</a>
+      <div>
+        <h2 id="contacto-titulo">¿Encontraste un problema o tenés una idea?</h2>
+        <p>Escribinos y te respondemos.</p>
+      </div>
+      <a class="button mail" href="mailto:hollowfire.games@gmail.com">hollowfire.games@gmail.com</a>
     </div>
   </section>
 </main>
@@ -155,20 +166,20 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../"><span class="brand-flame" aria-hidden="true"></span>Hollowfire Studio</a>
+      <a class="brand" href="/"><span class="brand-flame" aria-hidden="true"></span>Hollowfire Studio</a>
       <p>Juegos independientes, hechos con cariño en Argentina.</p>
     </div>
     <nav aria-labelledby="pie-juegos">
       <h2 id="pie-juegos">Juegos</h2>
       <ul>
-        <li><a href="./" aria-current="page">Truco: Noche en la pulpería</a></li>
+        <li><a href="/truco/">Truco: Noche en la pulpería</a></li>
       </ul>
     </nav>
-    <nav aria-labelledby="pie-legal">
-      <h2 id="pie-legal">Privacidad</h2>
+    <nav aria-labelledby="pie-privacidad">
+      <h2 id="pie-privacidad">Privacidad</h2>
       <ul>
-        <li><a href="privacidad.html">Truco: política de privacidad</a></li>
-        <li><a href="privacy.html" hreflang="en" lang="en">Truco: privacy policy</a></li>
+        <li><a href="/truco/privacidad.html">Truco: política de privacidad</a></li>
+        <li><a href="/truco/privacy.html" hreflang="en" lang="en">Truco: privacy policy</a></li>
       </ul>
     </nav>
     <div class="legal">

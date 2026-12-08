@@ -3,26 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120c09">
 <title>Página no encontrada · Hollowfire Studio</title>
 <link rel="icon" href="/assets/favicon.png?v=2" type="image/png">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap bar">
     <a class="brand" href="/">
       <span class="brand-flame" aria-hidden="true"></span>
       <span class="brand-name">Hollowfire Studio</span>
     </a>
+    <nav class="site-nav" aria-label="Principal">
+      <details class="menu">
+        <summary>Juegos</summary>
+        <ul class="menu-panel">
+          <li><a href="/truco/"><img src="/assets/truco/icono.png" alt="" width="44" height="44"><span><strong>Truco: Noche en la pulpería</strong><small>Cartas · Android · Próximamente</small></span></a></li>
+          <li><span class="soon"><img src="/assets/pactos/icono.png" alt="" width="44" height="44"><span><strong>Pactos</strong><small>Cartas · PC · En desarrollo</small></span></span></li>
+        </ul>
+      </details>
+      <a href="/#estudio">Estudio</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
   </div>
 </header>
 
 <main class="not-found wrap">
-  <span class="eyebrow">Error 404</span>
   <h1>Esta página se apagó</h1>
   <p class="lead">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
   <div class="actions">

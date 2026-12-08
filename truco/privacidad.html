@@ -3,33 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Política de privacidad de Truco: Noche en la pulpería, de Hollowfire Studio. El juego no recopila ni comparte datos personales.">
 <title>Política de privacidad · Truco: Noche en la pulpería</title>
-<link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="icon" href="/assets/favicon.png?v=2" type="image/png">
+<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="alternate" hreflang="en" href="privacy.html">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../">
+  <div class="wrap bar">
+    <a class="brand" href="/">
       <span class="brand-flame" aria-hidden="true"></span>
       <span class="brand-name">Hollowfire Studio</span>
     </a>
     <nav class="site-nav" aria-label="Principal">
-      <a href="./">Truco</a>
-      <a href="../#estudio">Estudio</a>
+      <details class="menu">
+        <summary>Juegos</summary>
+        <ul class="menu-panel">
+          <li><a href="/truco/"><img src="/assets/truco/icono.png" alt="" width="44" height="44"><span><strong>Truco: Noche en la pulpería</strong><small>Cartas · Android · Próximamente</small></span></a></li>
+          <li><span class="soon"><img src="/assets/pactos/icono.png" alt="" width="44" height="44"><span><strong>Pactos</strong><small>Cartas · PC · En desarrollo</small></span></span></li>
+        </ul>
+      </details>
+      <a href="/#estudio">Estudio</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <a class="lang" href="/truco/privacy.html" hreflang="en" lang="en" aria-label="English">EN</a>
   </div>
 </header>
 
 <main id="contenido" class="policy">
-  <span class="eyebrow">Política de privacidad</span>
+  <nav aria-label="Ubicación"><ol class="crumbs"><li><a href="/truco/">Truco: Noche en la pulpería</a></li><li>Política de privacidad</li></ol></nav>
   <h1>Truco: Noche en la pulpería</h1>
   <p class="lead">Jugá tranquilo: el juego no vende ni comparte tus datos, y tu partida se guarda en tu dispositivo. Lo único que pasa por Google son la compra y, si usás Google Play Juegos, tus logros.</p>
   <div class="meta">
@@ -112,9 +122,26 @@
 
 <footer class="site-footer">
   <div class="wrap">
+    <div>
+      <a class="brand" href="/"><span class="brand-flame" aria-hidden="true"></span>Hollowfire Studio</a>
+      <p>Juegos independientes, hechos con cariño en Argentina.</p>
+    </div>
+    <nav aria-labelledby="pie-juegos">
+      <h2 id="pie-juegos">Juegos</h2>
+      <ul>
+        <li><a href="/truco/">Truco: Noche en la pulpería</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="pie-privacidad">
+      <h2 id="pie-privacidad">Privacidad</h2>
+      <ul>
+        <li><a href="/truco/privacidad.html">Truco: política de privacidad</a></li>
+        <li><a href="/truco/privacy.html" hreflang="en" lang="en">Truco: privacy policy</a></li>
+      </ul>
+    </nav>
     <div class="legal">
       <span>© 2026 Hollowfire Studio</span>
-      <span><a href="./">El juego</a> · <a href="../">Volver al inicio</a></span>
+      <span>Este sitio no usa cookies ni rastreadores.</span>
     </div>
   </div>
 </footer>

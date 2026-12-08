@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hollowfiregames.github.io/</loc></url>
-  <url><loc>https://hollowfiregames.github.io/truco/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hollowfiregames.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hollowfiregames.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://hollowfiregames.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hollowfiregames.github.io/"/>
+  </url>
+  <url>
+    <loc>https://hollowfiregames.github.io/truco/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hollowfiregames.github.io/en/truco/"/>
+  </url>
+  <url>
+    <loc>https://hollowfiregames.github.io/en/truco/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hollowfiregames.github.io/truco/"/>
+  </url>
   <url><loc>https://hollowfiregames.github.io/truco/privacidad.html</loc></url>
   <url><loc>https://hollowfiregames.github.io/truco/privacy.html</loc></url>
 </urlset>

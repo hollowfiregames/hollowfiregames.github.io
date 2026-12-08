@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Hollowfire Studio · Juegos independientes de Argentina</title>
-<meta name="description" content="Hollowfire Studio es un estudio independiente de Argentina. Hacemos juegos en pixel art con historias, música y costumbres de acá. Nuestro primer juego: Truco: Noche en la pulpería.">
-<meta name="theme-color" content="#120c09">
+<meta name="description" content="Hollowfire Studio es un estudio independiente de Argentina. Hacemos juegos sobre la pampa, su gente y sus leyendas.">
+<meta name="theme-color" content="#0c0806">
 <link rel="canonical" href="https://hollowfiregames.github.io/">
-<link rel="icon" href="assets/favicon.png?v=2" type="image/png">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="alternate" hreflang="es" href="https://hollowfiregames.github.io/">
+<link rel="alternate" hreflang="en" href="https://hollowfiregames.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://hollowfiregames.github.io/">
+<link rel="icon" href="/assets/favicon.png?v=2" type="image/png">
+<link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hollowfire Studio">
 <meta property="og:locale" content="es_AR">
@@ -27,103 +31,94 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./" aria-current="page">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-current="page">
       <span class="brand-flame" aria-hidden="true"></span>
       <span class="brand-name">Hollowfire Studio</span>
     </a>
     <nav class="site-nav" aria-label="Principal">
-      <a href="#juegos">Juegos</a>
-      <a href="#estudio">Estudio</a>
+      <details class="menu">
+        <summary>Juegos</summary>
+        <ul class="menu-panel">
+          <li><a href="/truco/"><img src="/assets/truco/icono.png" alt="" width="44" height="44"><span><strong>Truco: Noche en la pulpería</strong><small>Cartas · Android · Próximamente</small></span></a></li>
+          <li><span class="soon"><img src="/assets/pactos/icono.png" alt="" width="44" height="44"><span><strong>Pactos</strong><small>Cartas · PC · En desarrollo</small></span></span></li>
+        </ul>
+      </details>
+      <a href="/#estudio">Estudio</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
   </div>
 </header>
 
 <main id="contenido" class="home">
-  <div class="studio-hero wrap">
-    <div class="flame" aria-hidden="true">
-      <span class="ignite"></span>
-      <span class="loop"></span>
-      <i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="hero-text">
-      <h1 class="wordmark">
-        <img class="title" src="assets/title.png" alt="Hollowfire" width="43" height="7">
-        <img class="studio" src="assets/studio.png" alt="Studio" width="40" height="7">
-      </h1>
-      <p class="lead">Juegos independientes, hechos con cariño en Argentina.</p>
-      <div class="actions">
-        <a class="button" href="truco/">Conocé el Truco</a>
-        <a class="button ghost" href="#juegos">Nuestros juegos</a>
-      </div>
-    </div>
-  </div>
+  <h1 class="visually-hidden">Hollowfire Studio</h1>
 
-  <section class="wrap" id="juegos" aria-labelledby="juegos-titulo">
-    <div class="section-head">
-      <span class="eyebrow">Juegos</span>
-      <h2 id="juegos-titulo">Lo que estamos haciendo</h2>
-    </div>
-
-    <div class="games">
-      <article class="card game-card">
-        <img class="art pixel" src="assets/truco.png" alt="Portada de Truco: Noche en la pulpería. Un gaucho sentado a la mesa de una pulpería, con cartas españolas." width="1024" height="500">
-        <div class="body">
-          <div class="about">
-            <span class="badge">Próximamente en Google Play</span>
-            <h3>Truco: Noche en la pulpería</h3>
-            <p>Truco argentino de verdad, en pixel art, en una pulpería de la pampa del siglo XIX. Jugale a los personajes del campo: cada uno habla a su manera, tiene su voz y miente distinto.</p>
-          </div>
-          <div class="more">
-            <ul class="diamonds">
-              <li>Truco, envido y flor</li>
-              <li>La yapa: tu camino por la noche</li>
-              <li>A medianoche, Mandinga</li>
-            </ul>
-            <div class="actions">
-              <a class="button" href="truco/">Ver el juego</a>
-            </div>
-          </div>
+  <section class="feature-hero" aria-labelledby="destacado">
+    <div class="wrap">
+      <div class="content">
+        <h2 id="destacado"><img class="logo pixel" src="/assets/truco/logo.png" alt="Truco: Noche en la pulpería" width="884" height="244"></h2>
+        <span class="status">Próximamente en Google Play</span>
+        <p class="lead">Truco argentino en pixel art: jugale a gauchos, payadores, brujas y a Mandinga.</p>
+        <div class="actions">
+          <a class="button" href="/truco/">Conocé el juego</a>
+          <a class="button ghost" href="#juegos">Nuestros juegos</a>
         </div>
-      </article>
-
-      <div class="workshop">
-        <span class="ember-dot" aria-hidden="true"></span>
-        <p><strong>Hay más en el fogón.</strong> Estamos trabajando en nuestros próximos juegos. Los vamos a mostrar acá cuando estén listos para jugarse.</p>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="estudio" aria-labelledby="estudio-titulo">
+  <section class="wrap" id="juegos" aria-labelledby="juegos-titulo">
     <div class="section-head">
-      <span class="eyebrow">El estudio</span>
-      <h2 id="estudio-titulo">Juegos chicos, hechos con cuidado</h2>
-      <p>Hollowfire es un estudio independiente de Argentina. Hacemos juegos que se pueden jugar en un rato y volver a jugar mil veces, con personajes, música y costumbres de acá.</p>
+      <h2 id="juegos-titulo">Nuestros juegos</h2>
     </div>
-    <ul class="pillars">
-      <li class="card">
-        <span class="glyph" aria-hidden="true">✦</span>
-        <h3>Todo propio</h3>
-        <p>Pixel art, música y voces hechas para cada juego. Nada de recursos genéricos: cada detalle está pensado.</p>
-      </li>
-      <li class="card">
-        <span class="glyph" aria-hidden="true">◆</span>
-        <h3>Con raíces</h3>
-        <p>La pampa, el truco, las leyendas del campo. Historias de acá, contadas como juegos.</p>
-      </li>
-      <li class="card">
-        <span class="glyph" aria-hidden="true">♥</span>
-        <h3>Respeto por quien juega</h3>
-        <p>Sin publicidad y sin rastreadores. Tus partidas quedan en tu dispositivo.</p>
-      </li>
-    </ul>
+    <div class="games">
+      <a class="card game-tile" href="/truco/">
+        <img class="art pixel" src="/assets/truco.png" alt="Portada de Truco: Noche en la pulpería. Un gaucho sentado a la mesa de una pulpería, con cartas españolas." width="1024" height="500" loading="lazy" decoding="async">
+        <div class="body">
+          <span class="status">Próximamente en Google Play</span>
+          <h3>Truco: Noche en la pulpería</h3>
+          <p>Truco argentino 1 contra 1, con flor, en una pulpería de la pampa del siglo XIX.</p>
+          <span class="more">Ver el juego →</span>
+        </div>
+      </a>
+      <div class="card game-tile" id="pactos">
+        <div class="art pactos-art"><img src="/assets/pactos/logo.png" alt="" width="470" height="148" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <span class="status quiet">En desarrollo · PC</span>
+          <h3>Pactos</h3>
+          <p>Bajás a la Salamanca a buscar a tu hermano, y cada vela que le pedís prestada al Mandinga para llegar te acerca a quedarte en su lugar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap studio" id="estudio" aria-labelledby="estudio-titulo">
+    <div class="studio-mark" aria-hidden="true">
+      <div class="flame">
+        <span class="ignite"></span>
+        <span class="loop"></span>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="wordmark">
+        <img class="title" src="/assets/title.png" alt="" width="43" height="7">
+        <img class="studio-word" src="/assets/studio.png" alt="" width="40" height="7">
+      </div>
+    </div>
+    <div class="studio-text">
+      <h2 id="estudio-titulo">Un estudio independiente de Argentina</h2>
+      <p class="lead">Hacemos juegos sobre la pampa, su gente y sus leyendas.</p>
+      <p>Hoy estamos terminando <cite>Truco: Noche en la pulpería</cite> y trabajando en <cite>Pactos</cite>.</p>
+    </div>
   </section>
 
   <section class="wrap" id="contacto" aria-labelledby="contacto-titulo">
     <div class="card contact">
-      <p><strong id="contacto-titulo">¿Querés escribirnos?</strong> Consultas, ideas o problemas con algún juego.</p>
-      <a class="button" href="mailto:hollowfire.games@gmail.com">hollowfire.games@gmail.com</a>
+      <div>
+        <h2 id="contacto-titulo">Escribinos</h2>
+        <p>Consultas, ideas o problemas con algún juego.</p>
+      </div>
+      <a class="button mail" href="mailto:hollowfire.games@gmail.com">hollowfire.games@gmail.com</a>
     </div>
   </section>
 </main>
@@ -131,20 +126,20 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="./"><span class="brand-flame" aria-hidden="true"></span>Hollowfire Studio</a>
+      <a class="brand" href="/"><span class="brand-flame" aria-hidden="true"></span>Hollowfire Studio</a>
       <p>Juegos independientes, hechos con cariño en Argentina.</p>
     </div>
     <nav aria-labelledby="pie-juegos">
       <h2 id="pie-juegos">Juegos</h2>
       <ul>
-        <li><a href="truco/">Truco: Noche en la pulpería</a></li>
+        <li><a href="/truco/">Truco: Noche en la pulpería</a></li>
       </ul>
     </nav>
-    <nav aria-labelledby="pie-legal">
-      <h2 id="pie-legal">Privacidad</h2>
+    <nav aria-labelledby="pie-privacidad">
+      <h2 id="pie-privacidad">Privacidad</h2>
       <ul>
-        <li><a href="truco/privacidad.html">Truco: política de privacidad</a></li>
-        <li><a href="truco/privacy.html" hreflang="en" lang="en">Truco: privacy policy</a></li>
+        <li><a href="/truco/privacidad.html">Truco: política de privacidad</a></li>
+        <li><a href="/truco/privacy.html" hreflang="en" lang="en">Truco: privacy policy</a></li>
       </ul>
     </nav>
     <div class="legal">
