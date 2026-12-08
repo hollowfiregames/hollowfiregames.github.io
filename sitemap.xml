@@ -16,6 +16,14 @@
     <loc>https://hollowfiregames.github.io/en/truco/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://hollowfiregames.github.io/truco/"/>
   </url>
+  <url>
+    <loc>https://hollowfiregames.github.io/pactos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hollowfiregames.github.io/en/pactos/"/>
+  </url>
+  <url>
+    <loc>https://hollowfiregames.github.io/en/pactos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hollowfiregames.github.io/pactos/"/>
+  </url>
   <url><loc>https://hollowfiregames.github.io/truco/privacidad.html</loc></url>
   <url><loc>https://hollowfiregames.github.io/truco/privacy.html</loc></url>
 </urlset>

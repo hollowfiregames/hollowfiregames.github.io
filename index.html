@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://hollowfiregames.github.io/">
 <link rel="icon" href="/assets/favicon.png?v=2" type="image/png">
 <link rel="preload" href="/assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hollowfire Studio">
 <meta property="og:locale" content="es_AR">
@@ -41,7 +41,7 @@
         <summary>Juegos</summary>
         <ul class="menu-panel">
           <li><a href="/truco/"><img src="/assets/truco/icono.png" alt="" width="44" height="44"><span><strong>Truco: Noche en la pulpería</strong><small>Cartas · Android · Próximamente</small></span></a></li>
-          <li><span class="soon"><img src="/assets/pactos/icono.png" alt="" width="44" height="44"><span><strong>Pactos</strong><small>Cartas · PC · En desarrollo</small></span></span></li>
+          <li><a href="/pactos/"><img src="/assets/pactos/icono.png" alt="" width="44" height="44"><span><strong>Pactos</strong><small>Cartas · PC · En desarrollo</small></span></a></li>
         </ul>
       </details>
       <a href="/#estudio">Estudio</a>
@@ -54,16 +54,52 @@
 <main id="contenido" class="home">
   <h1 class="visually-hidden">Hollowfire Studio</h1>
 
-  <section class="feature-hero" aria-labelledby="destacado">
-    <div class="wrap">
-      <div class="content">
-        <h2 id="destacado"><img class="logo pixel" src="/assets/truco/logo.png" alt="Truco: Noche en la pulpería" width="884" height="244"></h2>
-        <span class="status">Próximamente en Google Play</span>
-        <p class="lead">Truco argentino en pixel art: jugale a gauchos, payadores, brujas y a Mandinga.</p>
-        <div class="actions">
-          <a class="button" href="/truco/">Conocé el juego</a>
-          <a class="button ghost" href="#juegos">Nuestros juegos</a>
+  <section class="showcase" aria-roledescription="carrusel" aria-label="Juegos destacados">
+    <div class="slides">
+      <div class="slide slide-truco" role="group" aria-roledescription="diapositiva" aria-label="1 de 2">
+        <div class="wrap">
+          <div class="content">
+            <h2 class="logo-line"><img class="logo pixel" src="/assets/truco/logo.png" alt="Truco: Noche en la pulpería" width="884" height="244"></h2>
+            <span class="status">Próximamente en Google Play</span>
+            <p class="lead">Truco argentino en pixel art: jugale a gauchos, payadores, brujas y a Mandinga.</p>
+            <div class="actions">
+              <a class="button" href="/truco/">Conocé el juego</a>
+              <a class="button ghost" href="#juegos">Nuestros juegos</a>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="slide slide-pactos" role="group" aria-roledescription="diapositiva" aria-label="2 de 2">
+        <div class="wrap">
+          <div class="content">
+            <h2 class="logo-line"><img class="logo pixel" src="/assets/pactos/logo.png" alt="Pactos" width="470" height="148"></h2>
+            <span class="status quiet">En desarrollo · PC</span>
+            <p class="lead">Bajás a la Salamanca a buscar a tu hermano, y cada vela que le pedís prestada al Mandinga te acerca a quedarte en su lugar.</p>
+            <div class="actions">
+              <a class="button" href="/pactos/">Conocé Pactos</a>
+              <a class="button ghost" href="#juegos">Nuestros juegos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide slide-truco" aria-hidden="true" inert>
+        <div class="wrap">
+          <div class="content">
+            <p class="logo-line"><img class="logo pixel" src="/assets/truco/logo.png" alt="" width="884" height="244"></p>
+            <span class="status">Próximamente en Google Play</span>
+            <p class="lead">Truco argentino en pixel art: jugale a gauchos, payadores, brujas y a Mandinga.</p>
+            <div class="actions">
+              <a class="button" href="/truco/">Conocé el juego</a>
+              <a class="button ghost" href="#juegos">Nuestros juegos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase-nav">
+      <div class="wrap" role="radiogroup" aria-label="Elegí qué juego ver">
+        <label><input class="visually-hidden" type="radio" name="destacado" id="ver-truco"><span>Truco</span></label>
+        <label><input class="visually-hidden" type="radio" name="destacado" id="ver-pactos"><span>Pactos</span></label>
       </div>
     </div>
   </section>
@@ -82,14 +118,15 @@
           <span class="more">Ver el juego →</span>
         </div>
       </a>
-      <div class="card game-tile" id="pactos">
-        <div class="art pactos-art"><img src="/assets/pactos/logo.png" alt="" width="470" height="148" loading="lazy" decoding="async"></div>
+      <a class="card game-tile" href="/pactos/">
+        <div class="art pactos-art"><img class="pixel" src="/assets/pactos/logo.png" alt="" width="470" height="148" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="status quiet">En desarrollo · PC</span>
           <h3>Pactos</h3>
           <p>Bajás a la Salamanca a buscar a tu hermano, y cada vela que le pedís prestada al Mandinga para llegar te acerca a quedarte en su lugar.</p>
+          <span class="more">Ver el juego →</span>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -133,6 +170,7 @@
       <h2 id="pie-juegos">Juegos</h2>
       <ul>
         <li><a href="/truco/">Truco: Noche en la pulpería</a></li>
+        <li><a href="/pactos/">Pactos</a></li>
       </ul>
     </nav>
     <nav aria-labelledby="pie-privacidad">
