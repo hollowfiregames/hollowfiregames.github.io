@@ -236,20 +236,26 @@ p { margin: 0; text-wrap: pretty; }
 /* ── 5. Inicio ──────────────────────────────────────────── */
 
 /* Portada: un carrusel con los juegos, a todo el ancho y sin JavaScript.
-   Pasa solo; elegir un juego abajo lo deja fijo; el mouse o el foco lo pausan.
-   La tercera diapositiva repite la primera para que la vuelta sea continua. */
+   Las portadas están apiladas y se funden una en otra; solo se anima opacidad
+   y escala (lo que la placa de video mueve sin esfuerzo). Cada juego dura medio
+   ciclo: el segundo arranca con medio ciclo de adelanto. Elegir un juego en las
+   pestañas lo deja fijo; el mouse encima o el foco adentro lo pausan. */
 .showcase { position: relative; overflow: clip; border-bottom: 1px solid var(--line); --cycle: 16s; }
-.slides {
-  display: flex; width: 300%;
-  animation: showcase var(--cycle) cubic-bezier(.65, 0, .35, 1) infinite;
-  transition: transform .8s cubic-bezier(.65, 0, .35, 1);
-}
+.slides { display: grid; }
 .slide {
-  position: relative; isolation: isolate; flex: 0 0 calc(100% / 3);
+  grid-area: 1 / 1; position: relative; isolation: isolate; overflow: clip;
   display: flex; align-items: flex-end;
-  min-height: min(82vh, 760px); padding-block: 96px 132px;
+  min-height: min(82vh, 760px); padding-block: 96px 136px;
+  animation: slide-turn var(--cycle) infinite;
+  transition: opacity .7s ease, visibility .7s;
 }
-.slide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: center 30% / cover no-repeat; }
+.slide + .slide { animation-delay: calc(var(--cycle) / -2); }
+.slide::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: center 30% / cover no-repeat;
+  will-change: transform;
+  animation: slide-drift var(--cycle) linear infinite;
+  animation-delay: inherit;
+}
 .slide-truco::before { background-image: url("truco/rivales.webp"); }
 .slide-pactos::before { background-image: url("pactos/salamanca.webp"); background-position: center 40%; }
 .slide::after {
@@ -262,36 +268,40 @@ p { margin: 0; text-wrap: pretty; }
 .slide .logo-line { line-height: 0; }
 .slide-truco .logo { width: min(100%, 500px); height: auto; }
 .slide-pactos .logo { width: min(100%, 470px); height: auto; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .8)); }
-.slide .lead { color: var(--ink); }
+.slide .lead { color: var(--ink); text-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
 
-/* La barra de abajo: un nombre por juego, con la línea que se va llenando. */
-.showcase-nav { position: absolute; left: 0; right: 0; bottom: 36px; }
-.showcase-nav .wrap { display: flex; gap: 16px; }
+/* Pestañas: el ícono y el nombre de cada juego; la del juego que se ve, encendida. */
+.showcase-nav { position: absolute; left: 0; right: 0; bottom: 36px; z-index: 1; }
+.showcase-nav .wrap { display: flex; justify-content: flex-end; gap: 12px; }
 .showcase-nav label {
-  position: relative; width: 150px; padding-top: 14px; cursor: pointer;
-  color: var(--ink-soft); font-weight: 700; font-size: 1.05rem; font-variant-caps: all-small-caps; letter-spacing: .08em;
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; cursor: pointer;
+  border-radius: var(--radius); background: rgba(12, 8, 6, .72); box-shadow: inset 0 0 0 1px var(--edge);
+  color: var(--ink-soft); font-weight: 700; font-size: 1.1rem; font-variant-caps: all-small-caps; letter-spacing: .08em;
+  transition: color .2s, box-shadow .2s;
 }
-.showcase-nav label:hover { color: var(--gold-light); }
-.showcase-nav label::before, .showcase-nav label::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px; }
-.showcase-nav label::before { background: rgba(243, 231, 201, .22); }
+.showcase-nav label img { width: 40px; height: 40px; border-radius: 4px; }
+.showcase-nav label:hover { color: var(--gold-light); box-shadow: inset 0 0 0 1px var(--ink-faint); }
 .showcase-nav label::after {
-  background: var(--gold); transform: scaleX(0); transform-origin: left;
-  animation: fill-1 var(--cycle) linear infinite;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 2px var(--gold), 0 8px 24px rgba(0, 0, 0, .5);
+  animation: slide-turn var(--cycle) infinite;
 }
-.showcase-nav label:nth-child(2)::after { animation-name: fill-2; }
-.showcase-nav label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 3px; }
+.showcase-nav .tab-pactos::after { animation-delay: calc(var(--cycle) / -2); }
+.showcase-nav label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
 
 /* Elegido a mano: queda fijo en ese juego. */
-.showcase:has(input:checked) .slides, .showcase:has(input:checked) .showcase-nav label::after { animation: none; }
-.showcase:has(#ver-pactos:checked) .slides { transform: translateX(calc(-100% / 3)); }
+.showcase:has(input:checked) .slide, .showcase:has(input:checked) .slide::before,
+.showcase:has(input:checked) .showcase-nav label::after { animation: none; }
+.showcase:has(#ver-truco:checked) .slide-pactos,
+.showcase:has(#ver-pactos:checked) .slide-truco { opacity: 0; visibility: hidden; }
+.showcase-nav label::after { opacity: 0; }
 .showcase-nav label:has(input:checked) { color: var(--gold-light); }
-.showcase-nav label:has(input:checked)::after { transform: scaleX(1); }
+.showcase-nav label:has(input:checked)::after { opacity: 1; }
 
-/* Pausa con el mouse encima; con el foco adentro de un juego, muestra ese. */
-.showcase:hover .slides, .showcase:hover .showcase-nav label::after,
-.showcase:focus-within .slides, .showcase:focus-within .showcase-nav label::after { animation-play-state: paused; }
-.showcase:has(.slide-truco:not([inert]):focus-within) .slides { animation: none; transform: none; }
-.showcase:has(.slide-pactos:focus-within) .slides { animation: none; transform: translateX(calc(-100% / 3)); }
+/* Pausa con el mouse encima o el foco adentro. */
+.showcase:hover .slide, .showcase:hover .slide::before, .showcase:hover .showcase-nav label::after,
+.showcase:focus-within .slide, .showcase:focus-within .slide::before,
+.showcase:focus-within .showcase-nav label::after { animation-play-state: paused; }
 
 /* Juegos */
 .home > section.wrap { padding-block: 88px 0; }
@@ -472,11 +482,12 @@ a.game-tile:hover .more { color: var(--gold-light); }
   /* El menú se abre de lado a lado de la barra. */
   .menu { position: static; }
   .menu-panel { left: 0; right: 0; width: auto; top: calc(100% + 1px); }
-  .slide { min-height: 0; padding-block: 200px 104px; }
+  .slide { min-height: 0; padding-block: 200px 112px; }
   .slide::before { background-size: auto 340px; background-position: 30% 0; }
   .slide::after { background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 45%, rgba(12, 8, 6, .15) 80%); }
-  .showcase-nav { bottom: 28px; }
-  .showcase-nav label { width: auto; flex: 1; }
+  .showcase-nav { bottom: 24px; }
+  .showcase-nav .wrap { justify-content: stretch; }
+  .showcase-nav label { flex: 1; }
   .home > section.wrap, .game-page > section { padding-block: 64px 0; }
   .flame { --s: 2; }
   .game-tile .body, .contact { padding: 22px; }
@@ -497,18 +508,18 @@ a.game-tile:hover .more { color: var(--gold-light); }
 @keyframes hide { to { visibility: hidden; } }
 @keyframes show { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes glow { 50% { transform: translate(-50%, -50%) scale(1.06); opacity: .85; } }
-/* El carrusel: Truco, Pactos y la copia de Truco (que vuelve al principio sin salto). */
-@keyframes showcase {
-  0%, 44% { transform: translateX(0); }
-  50%, 94% { transform: translateX(calc(-100% / 3)); }
-  100% { transform: translateX(calc(-200% / 3)); }
+/* El carrusel: cada portada se ve medio ciclo y se funde con la siguiente. */
+@keyframes slide-turn {
+  0%, 46% { opacity: 1; visibility: visible; }
+  50%, 96% { opacity: 0; visibility: hidden; }
+  100% { opacity: 1; visibility: visible; }
 }
-@keyframes fill-1 { 0% { transform: scaleX(0); } 47% { transform: scaleX(1); } 47.1%, 100% { transform: scaleX(0); } }
-@keyframes fill-2 { 0%, 50% { transform: scaleX(0); } 97% { transform: scaleX(1); } 97.1%, 100% { transform: scaleX(0); } }
+/* Mientras se ve, la imagen se acerca apenas, como una cámara que avanza. */
+@keyframes slide-drift { 0% { transform: scale(1.06); } 50% { transform: scale(1); } 50.1%, 100% { transform: scale(1.06); } }
 @keyframes pulse { 50% { opacity: .45; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
 /* La imagen de portada se asienta despacio, como la vista que se acostumbra a la penumbra. */
-@keyframes settle { from { opacity: .25; transform: scale(1.04); filter: blur(4px); } }
+@keyframes settle { from { opacity: .25; transform: scale(1.04); } }
 @keyframes spark {
   0% { opacity: 0; transform: translate(0, 0); }
   8% { opacity: 1; }
